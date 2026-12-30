@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage parking slots, vehicle entry and exit, fees, receipts, and daily revenue.">
+  <meta name="theme-color" content="#0e1726">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d4ed8'/%3E%3Cpath d='M12 24V8h5.5a4.5 4.5 0 0 1 0 9H12' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Parking Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <noscript><p class="fatal">This app needs JavaScript. Open index.html in a real browser, for example with Live Server, and not in the simple preview.</p></noscript>
+
+  <div id="login" class="login">
+    <div class="login-hero">
+      <span class="mark" aria-hidden="true"></span>
+      <h2>Every slot, every vehicle, every peso accounted for.</h2>
+      <p>Entry and exit, automatic fees, receipts, and daily revenue in one place.</p>
+    </div>
+    <form id="loginForm" class="login-box">
+      <h1>Parking Management System</h1>
+      <p>Sign in to continue.</p>
+      <label>Username<input id="user" value="admin" autocomplete="username" required></label>
+      <label>Password<input id="pass" type="password" value="admin123" autocomplete="current-password" required></label>
+      <p id="loginError" class="error" role="alert" hidden>Wrong username or password.</p>
+      <button class="btn primary">Log in</button>
+      <small>Demo account. The details are already filled in.</small>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><span class="mark" aria-hidden="true"></span><div><b id="brandName">Parking</b><small>Management System</small></div></div>
+      <nav id="nav" aria-label="Main"></nav>
+      <button class="nav-link" data-act="logout" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</button>
+    </aside>
+    <div id="scrim" class="scrim" data-act="closeMenu" hidden></div>
+
+    <div class="content">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" data-act="openMenu" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <h1 id="pageTitle"></h1>
+        <button class="btn primary" data-act="checkin" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New entry</button>
+      </header>
+
+      <main>
+        <section class="page" data-page="dashboard" hidden>
+          <div id="stats" class="stats"></div>
+          <div class="panel">
+            <div class="panel-head"><h2>Parking map</h2>
+              <div class="legend"><span class="free">Free</span><span class="occupied">Occupied</span><span class="maintenance">Maintenance</span></div>
+            </div>
+            <div id="map"></div>
+          </div>
+        </section>
+
+        <section class="page" data-page="parked" hidden>
+          <div class="panel"><div id="parkedTable"></div></div>
+        </section>
+
+        <section class="page" data-page="slots" hidden>
+          <div class="toolbar"><button class="btn primary" data-act="addSlots">Add slots</button></div>
+          <div class="panel"><div id="slotsTable"></div></div>
+        </section>
+
+        <section class="page" data-page="records" hidden>
+          <div class="toolbar">
+            <input id="recordSearch" type="search" placeholder="Search plate, ticket, or name" aria-label="Search records">
+            <input id="recordDate" type="date" aria-label="Filter by exit date">
+          </div>
+          <div class="panel"><div id="recordsTable"></div></div>
+        </section>
+
+        <section class="page" data-page="reports" hidden>
+          <div id="reportStats" class="stats"></div>
+          <div class="grid2">
+            <div class="panel"><h2>Revenue, last 7 days</h2><div id="revenueBars" class="bars"></div></div>
+            <div class="panel"><h2>By vehicle type</h2><div id="byType"></div></div>
+          </div>
+        </section>
+
+        <section class="page" data-page="settings" hidden>
+          <form id="settingsForm" class="panel form">
+            <h2>Business</h2>
+            <label>Name on receipts<input name="name" maxlength="40" required></label>
+            <label>Address<input name="address" maxlength="80"></label>
+            <h2>Fees</h2>
+            <label>Grace period (minutes, free)<input name="grace" type="number" min="0" step="1" required></label>
+            <label>Daily maximum (PHP)<input name="cap" type="number" min="1" step="1" required></label>
+            <div id="rateFields" class="rates"></div>
+            <button class="btn primary">Save settings</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="dialog"></dialog>
+  <div id="printArea" class="print-area"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script>
+    addEventListener('error', (e) => {
+      if (document.querySelector('.fatal')) return;
+      const file = (e.target.src || '').split('/').pop();
+      const problem = file ? `${file} could not be loaded` : `${e.message} (${(e.filename || '').split('/').pop()}, line ${e.lineno})`;
+      document.body.insertAdjacentHTML('afterbegin', `<p class="fatal">Something went wrong: ${problem}. Make sure all files of this project are in place and not mixed with files of another project.</p>`);
+    }, true);
+  </script>
+  <script src="js/store.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
