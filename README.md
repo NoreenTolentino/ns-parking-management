@@ -21,6 +21,7 @@ A parking lot management system built with HTML, CSS, and JavaScript. Issue tick
 ## How fees work
 
 The first minutes (grace period) are free. After that, the stay is charged per started hour at the rate for the vehicle type, up to the daily maximum. Stays longer than a day are charged the daily maximum for each full day plus the remaining hours.
+
 ## Run
 
 Open `index.html` in a browser, for example with Live Server.
