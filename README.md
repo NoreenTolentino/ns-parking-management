@@ -2,7 +2,7 @@
 
 A parking lot management system built with HTML, CSS, and JavaScript. Issue tickets when vehicles enter, charge the right fee when they leave, print receipts, and see your occupancy and revenue at a glance.
 
-**Live preview:** 
+**Live preview:**  https://noreentolentino.github.io/parking-management-system/
 
 ## Features
 
