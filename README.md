@@ -2,8 +2,7 @@
 
 A parking management system with a premium glassmorphism UI/UX, smooth animations, and a responsive layout for PC, tablet, and phone. Built with HTML, CSS, and JavaScript.
 
-<<<<<<< HEAD
-**Live preview:**
+**Live Site:**
 
 | Role | Login | Access |
 | --- | --- | --- |
@@ -11,9 +10,6 @@ A parking management system with a premium glassmorphism UI/UX, smooth animation
 | Cashier | cashier / cashier123 | Entry, check-out, receipts, and viewing records |
 
 Demo accounts only, not real security.
-=======
-**Live Site:** https://noreentolentino.github.io/parking-management-system/
->>>>>>> da3f69bdbcceef828d3b029a8736bdf2d4cc0d6a
 
 ## Features
 
@@ -31,7 +27,6 @@ Open `index.html` in a browser or click **Go Live** in VS Code. Data is saved in
 
 ## Folder structure
 
-<<<<<<< HEAD
 ```
 ns-parking-management/
 ├── css/
@@ -43,6 +38,3 @@ ns-parking-management/
 ├── index.html
 └── README.md
 ```
-=======
-Open `index.html` in a browser, for example with Live Server.
->>>>>>> da3f69bdbcceef828d3b029a8736bdf2d4cc0d6a
