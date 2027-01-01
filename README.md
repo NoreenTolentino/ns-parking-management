@@ -27,7 +27,6 @@ Open `index.html` in a browser or click **Go Live** in VS Code. Data is saved in
 
 ## Folder structure
 
-<<<<<<< HEAD
 ```
 ns-parking-management/
 ├── css/
