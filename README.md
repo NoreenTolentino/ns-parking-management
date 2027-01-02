@@ -1,9 +1,8 @@
 # N’s Parking Management
 
-A parking management system with a premium glassmorphism UI/UX, smooth animations, and a responsive layout for PC, tablet, and phone. Built with HTML, CSS, and JavaScript.
+A parking management system with a sea-themed glassmorphism UI/UX, smooth animations, and a responsive layout for PC, tablet, and phone. Built with HTML, CSS, and JavaScript.
 
-**Live Site:** 
-
+**Live Site:**
 
 | Role | Login | Access |
 | --- | --- | --- |
@@ -19,7 +18,7 @@ Demo accounts only, not real security.
 - **Payments:** automatic fee, Cash, GCash, or Card, and printable receipt
 - **Records:** search, date filter, receipts, and delete
 - **Reports:** revenue, average stay, 7-day chart, and totals by vehicle type
-- **Rates:** price per hour, amount to pay upon entry, booked hours charged even on early exit, and maximum parking time
+- **Rates:** price per hour, fee is hours × rate, shown upon entry, booked hours charged even on early exit, and maximum parking time
 - **Settings:** fee rules and slot management
 
 ## How to run
