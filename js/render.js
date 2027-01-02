@@ -63,7 +63,7 @@ const views = {
       <div class="panel meter"><div class="ring" style="--full: ${full}"><b>${full}%</b></div><div><h3>Occupancy</h3><p>${used} of ${data.slots.length} slots in use right now</p></div></div>
       <h3>Parking rates</h3>
       <div class="stats">${TYPES.map((type) => stat(type, peso(data.rates[type]), 'per hour')).join('')}</div>
-      <p class="note">The booked hours are charged even if you leave early. Maximum of ${peso(data.dailyMax)} per 24 hours. Maximum parking time is ${data.maxHours} hours.</p>
+      <p class="note">The booked hours are charged even if you leave early. Maximum parking time is ${data.maxHours} hours.</p>
       <div class="legend"><h3>Parking map</h3><span class="free">Free</span><span class="busy">Occupied</span><span class="down">Maintenance</span></div>
       ${zones()
         .map(
@@ -117,7 +117,7 @@ const views = {
   settings() {
     const field = (name, label, value) =>
       `<label>${label}<input name="${name}" type="number" min="0" value="${value}" required></label>`;
-    return `<h1>Settings</h1><form id="rules" class="panel"><h3>Fee rules</h3>${TYPES.map((t) => field(t, t + ' rate per hour', data.rates[t])).join('')}${field('dailyMax', 'Daily maximum fee', data.dailyMax)}${field('maxHours', 'Maximum parking hours', data.maxHours)}<button class="btn">Save rules</button></form><h3>Slots</h3>${btn('slots', '', 'Add slots', '')}${table(
+    return `<h1>Settings</h1><form id="rules" class="panel"><h3>Fee rules</h3>${TYPES.map((t) => field(t, t + ' rate per hour', data.rates[t])).join('')}${field('maxHours', 'Maximum parking hours', data.maxHours)}<button class="btn">Save rules</button></form><h3>Slots</h3>${btn('slots', '', 'Add slots', '')}${table(
       ['Slot', 'Zone', 'Status', ''],
       data.slots.map((s) => [
         esc(s.name),

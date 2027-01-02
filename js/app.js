@@ -207,7 +207,6 @@ document.addEventListener('submit', (event) => {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(event.target));
     TYPES.forEach((type) => (data.rates[type] = Number(values[type])));
-    data.dailyMax = Number(values.dailyMax);
     data.maxHours = Math.max(1, Number(values.maxHours));
     commit('Fee rules saved.');
   }

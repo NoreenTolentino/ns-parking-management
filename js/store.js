@@ -6,7 +6,6 @@ const defaults = () => ({
   ),
   visits: [],
   rates: { Motorcycle: 20, Car: 40, Van: 60 },
-  dailyMax: 300,
   ticket: 1,
 });
 const isValid = (d) => d && Array.isArray(d.slots) && Array.isArray(d.visits) && d.rates;
@@ -36,8 +35,6 @@ const completed = () => data.visits.filter((v) => v.out);
 const occupant = (slotId) => parked().find((v) => v.slotId === slotId);
 const minutes = (visit) => Math.max(0, Math.floor(((visit.out || Date.now()) - visit.in) / 60000));
 function computeFee(visit) {
-  const total = minutes(visit);
-  const days = Math.floor(total / 1440);
-  const rest = Math.ceil((total % 1440) / 60) * (visit.rate || data.rates[visit.type]);
-  return days * data.dailyMax + Math.min(rest, data.dailyMax);
+  const hours = Math.ceil(minutes(visit) / 60);
+  return hours * (visit.rate || data.rates[visit.type]);
 }
