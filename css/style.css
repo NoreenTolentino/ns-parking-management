@@ -107,7 +107,9 @@ dialog {
   gap: 22px;
 }
 .hero h2 {
-  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  text-wrap: balance;
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.02em;
 }
@@ -493,7 +495,7 @@ dialog::backdrop {
   padding: 13px 20px;
   border: 1px solid var(--edge);
   border-radius: 14px;
-  background: #2a2326;
+  background: #0d3038;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s;
@@ -681,6 +683,49 @@ td .btn {
 
   dialog form:has(input[name='plate']) :is(h2, .note, .error) {
     grid-column: 1 / -1;
+  }
+}
+
+nav button[data-act='logout'] {
+  justify-content: center;
+  border: 1.5px solid rgba(184, 74, 62, 0.65);
+  background: linear-gradient(145deg, rgba(232, 112, 94, 0.34), rgba(255, 190, 170, 0.22));
+  box-shadow:
+    0 10px 24px rgba(160, 60, 48, 0.25),
+    inset 0 1px 0 #ffffff;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: #8f2f27;
+}
+
+@media (max-width: 1100px) {
+  th,
+  td {
+    padding: 11px 9px;
+    font-size: 0.82rem;
+  }
+
+  td {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 1100px) {
+  td:last-child:has(.btn) {
+    position: sticky;
+    right: 0;
+    background: rgba(240, 252, 253, 0.94);
+  }
+
+  td:last-child .btn {
+    display: block;
+    width: 100%;
+  }
+}
+
+@media (min-width: 801px) {
+  .hero h2 {
+    font-size: clamp(3.2rem, min(6.2vw, 10vh), 5.4rem);
   }
 }
 
